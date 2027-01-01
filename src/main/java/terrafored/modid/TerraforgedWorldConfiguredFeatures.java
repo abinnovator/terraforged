@@ -24,6 +24,8 @@ import java.util.Optional;
 public class TerraforgedWorldConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BAOBAB_TREE_CONFIGURED_KEY =
             registerKey("baobab_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OASIS_CONFIGURED_KEY =
+            registerKey("oasis");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
         return ResourceKey.create(
@@ -36,6 +38,11 @@ public class TerraforgedWorldConfiguredFeatures {
         context.register(
                 BAOBAB_TREE_CONFIGURED_KEY,
                 new ConfiguredFeature<>(ModFeatures.BAOBAB_TREE, NoneFeatureConfiguration.INSTANCE)
+        );
+
+        context.register(
+                OASIS_CONFIGURED_KEY,
+                new ConfiguredFeature<>(ModFeatures.OASIS, NoneFeatureConfiguration.INSTANCE)
         );
 
     }

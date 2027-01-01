@@ -35,8 +35,14 @@ public class Terraforged implements ModInitializer {
 				GenerationStep.Decoration.VEGETAL_DECORATION,
 				TerraforgedWorldPlacementFeatures.BAOBAB_TREE_KEY
 		);
+		BiomeModifications.addFeature(
+				BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
+				GenerationStep.Decoration.VEGETAL_DECORATION,
+				TerraforgedWorldPlacementFeatures.OASIS_KEY
+		);
 		TerraforgedEntityTypes.registerModEntityTypes();
 		TerraforgedEntityTypes.registerAttributes();
+		ModEntitySpawns.initialize();
 	}
 
 	public static Identifier id(String path) {

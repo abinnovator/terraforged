@@ -20,13 +20,31 @@ public class TerraforgedWorldPlacementFeatures {
                     Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(Terraforged.MOD_ID, "baobab_tree")
             );
+    public static final ResourceKey<PlacedFeature> OASIS_KEY =
+            ResourceKey.create(
+                    Registries.PLACED_FEATURE,
+                    Identifier.fromNamespaceAndPath(Terraforged.MOD_ID, "oasis")
+            );
     public static void configure(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
+//        Spawn the  baobab tree
         context.register(
                 BAOBAB_TREE_KEY,
                 new PlacedFeature(
                         configuredFeatures.getOrThrow(TerraforgedWorldConfiguredFeatures.BAOBAB_TREE_CONFIGURED_KEY),
+                        List.of(
+                                RarityFilter.onAverageOnceEvery(200),
+                                InSquarePlacement.spread(),
+                                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                                BiomeFilter.biome()
+                        )
+                )
+        );
+        // Spawn the oasis feature
+        context.register(
+                OASIS_KEY,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(TerraforgedWorldConfiguredFeatures.OASIS_CONFIGURED_KEY),
                         List.of(
                                 RarityFilter.onAverageOnceEvery(50),
                                 InSquarePlacement.spread(),
@@ -35,7 +53,6 @@ public class TerraforgedWorldPlacementFeatures {
                         )
                 )
         );
-        // Spawns everywhere in the overworld
 
     }
 }

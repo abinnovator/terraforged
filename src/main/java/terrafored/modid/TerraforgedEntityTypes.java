@@ -12,7 +12,7 @@ import net.minecraft.world.entity.EntityType;
 public class TerraforgedEntityTypes {
     // Register my ostrich in mc
     public static EntityType<OstrichEntity> OSTRICH =
-            register("ostrich", EntityType.Builder.of(OstrichEntity::new, net.minecraft.world.entity.MobCategory.CREATURE).sized(1.0F, 1.0F));
+            register("ostrich", EntityType.Builder.of(OstrichEntity::new, net.minecraft.world.entity.MobCategory.CREATURE).sized(2.0F, 1.7F));
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Terraforged.MOD_ID, name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));

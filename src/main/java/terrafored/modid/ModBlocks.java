@@ -47,6 +47,24 @@ public class ModBlocks {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab)->{creativeTab.accept(
                 ModBlocks.BAOBAB_LEAVES.asItem()
         );});
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab) -> {
+            creativeTab.accept(ModBlocks.COCONUT_TREE_LOG.asItem());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab) -> {
+            creativeTab.accept(ModBlocks.COCONUT_TREE_PLANK.asItem());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab) -> {
+            creativeTab.accept(ModBlocks.COCONUT_TREE_DOOR.asItem());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab) -> {
+            creativeTab.accept(ModBlocks.COCONUT_TREE_BUTTON.asItem());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab)->{creativeTab.accept(
+                ModBlocks.COCONUT_TREE_TRAPDOOR.asItem()
+        );});
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab)->{creativeTab.accept(
+                ModBlocks.COCONUT_TREE_LEAVES.asItem()
+        );});
     }
     public static final Block BAOBAB_LOG = register(
             ModBlockItemIds.BAOBAB_LOG,
@@ -76,8 +94,54 @@ public class ModBlocks {
             props -> new TrapDoorBlock(ModWoodTypes.BAOBAB_SET_TYPE, props),
             BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1f).noOcclusion()
     );
+
+//    Coconut tree blocks
+    public static final Block COCONUT_TREE_PLANK = register(
+            ModBlockItemIds.COCONUT_TREE_PLANK,
+            Block::new,
+            BlockBehaviour.Properties.of().sound(SoundType.BAMBOO_WOOD).strength(2.0f,3.0f)
+
+    );
+    public static final Block COCONUT_TREE_LOG = register(
+            ModBlockItemIds.COCONUT_TREE_LOG,
+            Block::new,
+            BlockBehaviour.Properties.of().sound(SoundType.BAMBOO_WOOD).strength(2.0f,3.0f)
+
+    );
+    public static final Block COCONUT_TREE_DOOR = register(
+            ModBlockItemIds.COCONUT_TREE_DOOR,
+            props -> new DoorBlock(ModWoodTypes.COCONUT_TREE_SET_TYPE, props),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(3.0f)
+                    .noOcclusion()
+    );
+    public static final Block COCONUT_TREE_BUTTON = register(
+            ModBlockItemIds.COCONUT_TREE_BUTTON,
+            props -> new ButtonBlock(ModWoodTypes.COCONUT_TREE_SET_TYPE,2, props),
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1f).noOcclusion()
+    );
+    public static final Block COCONUT_TREE_TRAPDOOR = register(
+            ModBlockItemIds.COCONUT_TREE_TRAPDOOR,
+            props -> new TrapDoorBlock(ModWoodTypes.COCONUT_TREE_SET_TYPE, props),
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1f).noOcclusion()
+    );
+
     public static final Block BAOBAB_LEAVES = register(
             ModBlockItemIds.BAOBAB_LEAVES,
+            props -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.FALLING_SPORE_BLOSSOM, props),
+            BlockBehaviour.Properties.of()
+                    .strength(0.2f)
+                    .sound(SoundType.GRASS)
+                    .ignitedByLava()
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+    );
+    public static final Block COCONUT_TREE_LEAVES = register(
+            ModBlockItemIds.COCONUT_TREE_LEAVES,
             props -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.FALLING_SPORE_BLOSSOM, props),
             BlockBehaviour.Properties.of()
                     .strength(0.2f)

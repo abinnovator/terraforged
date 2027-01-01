@@ -11,4 +11,6 @@ public class ModItemIds {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Terraforged.MOD_ID, name));
     }
     public static final ResourceKey<Item> OSTRICH_SPAWN_EGG = create("ostrich_spawn_egg");
+    public static final ResourceKey<Item> BAOBAB_FRUIT = create("baobab_fruit");
+    public static final ResourceKey<Item> COCONUT = create("coconut");
 }
